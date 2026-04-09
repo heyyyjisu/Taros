@@ -2,6 +2,7 @@
   <button
     class="glow-btn"
     :style="glowStyle"
+    v-bind="$attrs"
     @mousemove="handleMouseMove"
     @mouseleave="handleMouseLeave"
   >
@@ -11,6 +12,8 @@
 
 <script setup>
 import { ref } from "vue";
+
+defineOptions({ inheritAttrs: false });
 
 const glowStyle = ref({});
 
@@ -41,9 +44,9 @@ function handleMouseLeave() {
   font-size: 14px;
   font-weight: 400;
   letter-spacing: 0.1em;
-  color: #f1eff6;
-  background: transparent;
-  border: 1px solid rgba(111, 92, 163, 0.3);
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   cursor: pointer;
   overflow: hidden;
@@ -61,17 +64,23 @@ function handleMouseLeave() {
   left: var(--glow-x);
   width: 120px;
   height: 120px;
-  background: radial-gradient(circle, #645394, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(200, 150, 60, 0.45),
+    transparent 70%
+  );
   transform: translate(-50%, -50%);
   opacity: var(--glow-opacity);
   transition: opacity 0.3s ease;
   pointer-events: none;
   border-radius: 50%;
-  color: aliceblue;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .glow-btn:hover {
-  border-color: #645394;
+  border-color: rgba(200, 150, 60, 0.07);
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(200, 150, 60, 0.07);
 }
 
 .glow-btn-text {
